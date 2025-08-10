@@ -11,6 +11,7 @@ Plugin de WordPress que añade un reproductor de audio personalizado y funcional
 - 📱 Responsive y accesible
 - 🎧 Compatible con MP3, WAV, OGG
 - ⚡ JavaScript optimizado sin conflictos
+- Ⓜ️ Iconos Google Material para Play/Pausa (sin dependencia de Font Awesome)
 
 ## 📦 Instalación
 
@@ -62,6 +63,9 @@ simple_audio_player/
 ```
 
 ## Personalización
+
+### Iconos
+Este plugin usa **Google Material Icons** para los botones de reproducción/pausa. Se cargan automáticamente desde Google Fonts. No es necesario configurar Font Awesome.
 
 ### Temas Incluidos
 - **AudioYoo (moderno)**: Fondo con gradiente azul/púrpura y controles completos
