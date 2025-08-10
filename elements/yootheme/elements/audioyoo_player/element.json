@@ -16,7 +16,7 @@
         "autoplay": false,
         "loop": false,
         "volume": 0.8,
-        "theme": "modern"
+        "style_variant": "audioyoo"
     },
     "placeholder": {
         "props": {
@@ -81,6 +81,16 @@
             "type": "checkbox",
             "text": "Repetir audio en bucle"
         },
+        "style_variant": {
+            "label": "Estilo del Reproductor",
+            "description": "Elige entre SimpleYoo (minimalista) o AudioYoo (moderno)",
+            "type": "select",
+            "options": {
+                "audioyoo": "AudioYoo (moderno)",
+                "simpleyoo": "SimpleYoo (minimalista)"
+            },
+            "default": "audioyoo"
+        },
         "volume": {
             "label": "Volumen Inicial",
             "type": "range",
@@ -137,7 +147,7 @@
                 },
                 {
                     "title": "Configuración",
-                    "fields": ["show_title", "autoplay", "loop", "theme"]
+                    "fields": ["show_title", "autoplay", "loop", "style_variant"]
                 },
                 {
                     "title": "General",

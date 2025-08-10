@@ -11,6 +11,7 @@ $autoplay = $props['autoplay'];
 $loop = $props['loop'];
 $volume = $props['volume'] ?: 0.8;
 $cover_image = isset($props['cover_image']) ? $props['cover_image'] : '';
+$style_variant = isset($props['style_variant']) ? $props['style_variant'] : 'audioyoo';
 
 
 $uniqid = uniqid('audio_');
@@ -20,6 +21,7 @@ $el = $this->el($props['html_element'] ?: 'div', [
     'class' => [
         'el-element',
         'simple-audio-player-custom',
+        'sap--' . $style_variant,
         $props['class']
     ]
 ]);
@@ -139,6 +141,27 @@ $el = $this->el($props['html_element'] ?: 'div', [
     background: #fff;
 }
 
+/* ===== Variantes de estilo ===== */
+/* AudioYoo (moderno) ya coincide con los estilos por defecto */
+.sap--audioyoo .ay-volume-slider { accent-color: #667eea; }
+
+/* SimpleYoo (minimalista) */
+.sap--simpleyoo {
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+.sap--simpleyoo::before { display: none; }
+.sap--simpleyoo .audio-title { color: #222; text-shadow: none; }
+.sap--simpleyoo .ay-btn { background: #222; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.10); }
+.sap--simpleyoo .ay-btn:hover { box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.sap--simpleyoo .ay-progress { background: #e6e6e6; }
+.sap--simpleyoo .ay-progress-fill { background: #222; }
+.sap--simpleyoo .ay-time { color: #333; }
+.sap--simpleyoo .ay-cover { border: 1px solid #e6e6e6; box-shadow: none; }
+.sap--simpleyoo .ay-player.is-playing .ay-btn { box-shadow: 0 0 0 3px rgba(0,0,0,.2); }
+.sap--simpleyoo .ay-player.is-playing .ay-progress-fill { background: #000; }
+.sap--simpleyoo .ay-volume-slider { accent-color: #222; }
+
 .audio-error {
     background: rgba(231, 76, 60, 0.15);
     color: #ffffff;
@@ -186,6 +209,8 @@ $el = $this->el($props['html_element'] ?: 'div', [
     box-shadow: 0 15px 50px rgba(102, 126, 234, 0.4);
     transition: all 0.3s ease;
 }
+/* Hover más sutil para SimpleYoo */
+.sap--simpleyoo:hover { box-shadow: 0 10px 24px rgba(0,0,0,.10); }
 </style>
 
 <?= $el($props, $attrs) ?>
