@@ -2,6 +2,7 @@
 
 // Variables del elemento
 $title = $props['title'];
+$description = isset($props['description']) ? $props['description'] : '';
 $audio_url = $props['audio_url'];
 $show_title = $props['show_title'];
 $custom_controls = $props['custom_controls'];
@@ -35,6 +36,12 @@ $el = $this->el($props['html_element'] ?: 'div', [
     <?php if ($show_title && $title): ?>
         <div class="audio-title">
             <?= $title ?>
+        </div>
+    <?php endif ?>
+
+    <?php if (!empty($description)): ?>
+        <div class="audio-desc">
+            <?= $description ?>
         </div>
     <?php endif ?>
 

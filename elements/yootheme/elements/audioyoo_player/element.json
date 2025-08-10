@@ -21,6 +21,7 @@
     "placeholder": {
         "props": {
             "title": "Mi Audio Personalizado",
+            "description": "Descripción breve del audio",
             "audio_url": ""
         }
     },
@@ -32,6 +33,13 @@
         "title": {
             "label": "Título",
             "description": "Título del reproductor de audio",
+            "source": true
+        },
+        "description": {
+            "label": "Descripción",
+            "description": "Texto descriptivo opcional mostrado bajo el título",
+            "type": "textarea",
+            "attrs": { "rows": 2 },
             "source": true
         },
         "audio_url": {
@@ -139,7 +147,7 @@
             "fields": [
                 {
                     "title": "Contenido",
-                    "fields": ["title", "audio_url", "cover_image"]
+                    "fields": ["title", "description", "audio_url", "cover_image"]
                 },
                 {
                     "title": "Controles",
