@@ -24,6 +24,7 @@ En YOOtheme Builder puedes configurar:
 
 ### Contenido
 - **Título**: Texto que aparece sobre el reproductor
+- **Descripción**: Texto opcional que se muestra bajo el título
 - **URL del Audio**: Enlace directo al archivo de audio
 - **Mostrar Título**: Activar/desactivar visualización del título
 - **Archivo de Audio**: URL directa al archivo (MP3, WAV, OGG)
@@ -63,9 +64,8 @@ simple_audio_player/
 ## Personalización
 
 ### Temas Incluidos
-- **Moderno**: Fondo con gradiente azul/púrpura
-- **Minimalista**: Diseño limpio con fondo blanco
-- **Clásico**: Estilo oscuro profesional
+- **AudioYoo (moderno)**: Fondo con gradiente azul/púrpura y controles completos
+- **SimpleYoo (minimalista)**: Tarjeta blanca con botón central sobre la carátula
 
 ### CSS Personalizado
 Puedes personalizar el reproductor desde:
