@@ -147,20 +147,30 @@ $el = $this->el($props['html_element'] ?: 'div', [
 
 /* SimpleYoo (minimalista) */
 .sap--simpleyoo {
-    background: #ffffff;
-    box-shadow: 0 6px 18px rgba(0,0,0,.06);
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
 }
 .sap--simpleyoo::before { display: none; }
-.sap--simpleyoo .audio-title { color: #222; text-shadow: none; }
-.sap--simpleyoo .ay-btn { background: #222; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.10); }
-.sap--simpleyoo .ay-btn:hover { box-shadow: 0 6px 16px rgba(0,0,0,.12); }
-.sap--simpleyoo .ay-progress { background: #e6e6e6; }
-.sap--simpleyoo .ay-progress-fill { background: #222; }
-.sap--simpleyoo .ay-time { color: #333; }
-.sap--simpleyoo .ay-cover { border: 1px solid #e6e6e6; box-shadow: none; }
-.sap--simpleyoo .ay-player.is-playing .ay-btn { box-shadow: 0 0 0 3px rgba(0,0,0,.2); }
-.sap--simpleyoo .ay-player.is-playing .ay-progress-fill { background: #000; }
-.sap--simpleyoo .ay-volume-slider { accent-color: #222; }
+.sap--simpleyoo .audio-title { color: #222; text-shadow: none; margin-bottom: 10px; }
+
+/* Layout square cover */
+.sap--simpleyoo .ay-player { position: relative; display: block; padding: 0; max-width: 480px; margin: 0 auto; }
+.sap--simpleyoo .ay-cover { width: 100%; height: auto; border-radius: 12px; overflow: hidden; flex: none; box-shadow: none; border: none; aspect-ratio: 1 / 1; }
+.sap--simpleyoo .ay-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Centered play button over cover */
+.sap--simpleyoo .ay-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; background: rgba(0,0,0,.6); color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.sap--simpleyoo .ay-btn:hover { transform: translate(-50%, -50%) scale(1.04); }
+.sap--simpleyoo .ay-icon-play { border-color: transparent transparent transparent currentColor; }
+
+/* Hide all other controls */
+.sap--simpleyoo .ay-progress,
+.sap--simpleyoo .ay-time,
+.sap--simpleyoo .ay-volume { display: none !important; }
+
+/* Playing state glow */
+.sap--simpleyoo .ay-player.is-playing .ay-btn { box-shadow: 0 0 0 6px rgba(255,255,255,.25), 0 8px 24px rgba(0,0,0,.35); }
 
 .audio-error {
     background: rgba(231, 76, 60, 0.15);
