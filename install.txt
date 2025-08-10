@@ -1,0 +1,41 @@
+INSTALACIÓN - Simple Audio Player para YOOtheme Pro
+=====================================================
+
+REQUISITOS:
+- WordPress 5.0+
+- YOOtheme Pro (tema o plugin)
+- PHP 7.4+
+
+PASOS DE INSTALACIÓN:
+
+1. SUBIR ARCHIVOS
+   - Copia toda la carpeta 'simple_audio_player' a '/wp-content/plugins/'
+   - O sube el archivo ZIP desde WordPress Admin > Plugins > Añadir nuevo
+
+2. ACTIVAR PLUGIN
+   - Ve a WordPress Admin > Plugins
+   - Busca "Simple Audio Player"
+   - Haz clic en "Activar"
+
+3. VERIFICAR INSTALACIÓN
+   - Ve a YOOtheme Pro Builder
+   - Busca el grupo "AudioYoo" en los elementos
+   - Deberías ver dos elementos:
+     * Simple Audio Player (básico)
+     * Simple Audio Player Custom (avanzado)
+
+USO BÁSICO:
+
+1. En YOOtheme Pro Builder, arrastra "Simple Audio Player" a tu página
+2. Configura el título y la URL del audio
+3. Ajusta las opciones según tus necesidades
+4. Guarda y visualiza tu página
+
+SOLUCIÓN DE PROBLEMAS:
+
+- Si no ves los elementos: Verifica que YOOtheme Pro esté activo
+- Si el audio no reproduce: Verifica que la URL sea accesible
+- Si hay errores: Revisa la consola del navegador
+
+SOPORTE:
+Para más ayuda, consulta el archivo README.md incluido.

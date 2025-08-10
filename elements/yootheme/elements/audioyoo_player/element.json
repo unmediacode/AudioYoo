@@ -1,0 +1,176 @@
+{
+    "@import": "./element.php",
+    "name": "audioyoo_custom_player",
+    "title": "Audio Player",
+    "group": "AudioYoo",
+    "description": "Reproductor de audio personalizado con controles avanzados",
+    "icon": "${url:images/icon.svg}",
+    "iconSmall": "${url:images/iconSmall.svg}",
+    "element": true,
+    "width": 500,
+    "defaults": {
+        "show_title": true,
+        "custom_controls": true,
+        "show_progress": true,
+        "show_time": true,
+        "autoplay": false,
+        "loop": false,
+        "volume": 0.8,
+        "theme": "modern"
+    },
+    "placeholder": {
+        "props": {
+            "title": "Mi Audio Personalizado",
+            "audio_url": ""
+        }
+    },
+    "templates": {
+        "render": "./templates/template.php",
+        "content": "./templates/content.php"
+    },
+    "fields": {
+        "title": {
+            "label": "Título",
+            "description": "Título del reproductor de audio",
+            "source": true
+        },
+        "audio_url": {
+            "label": "Archivo de Audio",
+            "description": "URL del archivo de audio (MP3, WAV, OGG)",
+            "type": "link",
+            "attrs": {
+                "placeholder": "https://example.com/audio.mp3"
+            },
+            "source": true
+        },
+        "cover_image": {
+            "label": "Carátula",
+            "description": "Imagen de portada del audio (opcional)",
+            "type": "image",
+            "source": true
+        },
+        "show_title": {
+            "label": "Mostrar Título",
+            "type": "checkbox",
+            "text": "Mostrar el título del audio"
+        },
+        "custom_controls": {
+            "label": "Controles Personalizados",
+            "type": "checkbox",
+            "text": "Usar controles personalizados en lugar de los nativos"
+        },
+        "show_progress": {
+            "label": "Mostrar Progreso",
+            "type": "checkbox",
+            "text": "Mostrar barra de progreso",
+            "enable": "custom_controls"
+        },
+        "show_time": {
+            "label": "Mostrar Tiempo",
+            "type": "checkbox",
+            "text": "Mostrar tiempo actual y duración",
+            "enable": "custom_controls"
+        },
+        "autoplay": {
+            "label": "Reproducción Automática",
+            "type": "checkbox",
+            "text": "Reproducir automáticamente al cargar"
+        },
+        "loop": {
+            "label": "Repetir",
+            "type": "checkbox",
+            "text": "Repetir audio en bucle"
+        },
+        "volume": {
+            "label": "Volumen Inicial",
+            "type": "range",
+            "attrs": {
+                "min": 0,
+                "max": 1,
+                "step": 0.1
+            },
+            "enable": "custom_controls"
+        },
+
+        "html_element": "${builder.html_element}",
+        "margin": "${builder.margin}",
+        "maxwidth": "${builder.maxwidth}",
+        "maxwidth_align": "${builder.maxwidth_align}",
+        "maxwidth_breakpoint": "${builder.maxwidth_breakpoint}",
+        "block_align": "${builder.block_align}",
+        "block_align_breakpoint": "${builder.block_align_breakpoint}",
+        "block_align_fallback": "${builder.block_align_fallback}",
+        "text_align": "${builder.text_align_justify}",
+        "text_align_breakpoint": "${builder.text_align_breakpoint}",
+        "text_align_fallback": "${builder.text_align_fallback}",
+        "animation": "${builder.animation}",
+        "_parallax_button": "${builder._parallax_button}",
+        "visibility": "${builder.visibility}",
+        "name": "${builder.name}",
+        "status": "${builder.status}",
+        "source": "${builder.source}",
+        "id": "${builder.id}",
+        "class": "${builder.cls}",
+        "attributes": "${builder.attrs}",
+        "css": {
+            "label": "CSS",
+            "description": "CSS personalizado para el reproductor",
+            "type": "editor",
+            "editor": "code",
+            "mode": "css",
+            "attrs": {
+                "debounce": 500
+            }
+        }
+    },
+    "fieldset": {
+        "default": {
+            "type": "tabs",
+            "fields": [
+                {
+                    "title": "Contenido",
+                    "fields": ["title", "audio_url", "cover_image"]
+                },
+                {
+                    "title": "Controles",
+                    "fields": ["custom_controls", "show_progress", "show_time", "volume"]
+                },
+                {
+                    "title": "Configuración",
+                    "fields": ["show_title", "autoplay", "loop", "theme"]
+                },
+                {
+                    "title": "General",
+                    "fields": [
+                        "html_element",
+                        "margin"
+                    ]
+                },
+                {
+                    "title": "Avanzado",
+                    "fields": [
+                        "maxwidth",
+                        "maxwidth_align",
+                        "maxwidth_breakpoint",
+                        "block_align",
+                        "block_align_breakpoint", 
+                        "block_align_fallback",
+                        "text_align",
+                        "text_align_breakpoint",
+                        "text_align_fallback",
+                        "animation",
+                        "_parallax_button",
+                        "visibility",
+                        "name",
+                        "status",
+                        "source",
+                        "id",
+                        "class",
+                        "attributes",
+                        "css"
+                    ]
+                }
+            ]
+        }
+    }
+}
