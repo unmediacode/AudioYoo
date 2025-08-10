@@ -76,12 +76,12 @@ class SimpleAudioPlayer {
         wp_enqueue_script('audioyoo-player', $src_js, array(), $this->plugin_version, true);
 
         // Encolar estilos del reproductor (CSS externo)
-        // Font Awesome (para iconos de play/pause)
-        $fa_cdn = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
-        wp_enqueue_style('font-awesome-6', $fa_cdn, array(), '6.5.1');
+        // Google Material Icons (para iconos de play/pause)
+        $mi_cdn = 'https://fonts.googleapis.com/icon?family=Material+Icons';
+        wp_enqueue_style('material-icons', $mi_cdn, array(), null);
 
         $src_css = plugins_url('assets/audioyoo.css', __FILE__);
-        wp_enqueue_style('audioyoo-player-style', $src_css, array('font-awesome-6'), $this->plugin_version);
+        wp_enqueue_style('audioyoo-player-style', $src_css, array('material-icons'), $this->plugin_version);
     }
     
     function load_simple_audio_player() {

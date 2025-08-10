@@ -61,8 +61,8 @@ $el = $this->el($props['html_element'] ?: 'div', [
                 </div>
             <?php endif; ?>
             <button class="ay-btn ay-play" aria-label="Play/Pause">
-                <i class="fa-solid fa-play ay-icon ay-icon-play" aria-hidden="true"></i>
-                <i class="fa-solid fa-pause ay-icon ay-icon-pause" style="display:none;" aria-hidden="true"></i>
+                <span class="material-icons ay-icon ay-icon-play" aria-hidden="true">play_arrow</span>
+                <span class="material-icons ay-icon ay-icon-pause" style="display:none;" aria-hidden="true">pause</span>
             </button>
 
             <div class="ay-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
