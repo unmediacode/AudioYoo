@@ -13,7 +13,8 @@
     var dur = root.querySelector('.ay-duration');
     var vol = root.querySelector('.ay-volume-slider');
 
-    if (!audio || !btn || !bar || !fill) { root.setAttribute('data-ay-init','1'); return; }
+    // Allow optional UI parts: only audio + button are required
+    if (!audio || !btn) { root.setAttribute('data-ay-init','1'); return; }
 
     function updateIcons() {
       if (audio.paused) { if (playIcon) playIcon.style.display = 'inline-block'; if (pauseIcon) pauseIcon.style.display = 'none'; }
@@ -30,9 +31,9 @@
     audio.addEventListener('timeupdate', function(){
       if (audio.duration) {
         var p = (audio.currentTime / audio.duration) * 100;
-        fill.style.width = p + '%';
+        if (fill) fill.style.width = p + '%';
         if (cur) cur.textContent = fmtTime(audio.currentTime);
-        bar.setAttribute('aria-valuenow', String(Math.round(p)));
+        if (bar) bar.setAttribute('aria-valuenow', String(Math.round(p)));
       }
     });
     audio.addEventListener('play', function(){
@@ -59,12 +60,14 @@
     audio.addEventListener('pause', function(){ root.classList.remove('is-playing'); updateIcons(); });
     audio.addEventListener('ended', function(){ root.classList.remove('is-playing'); updateIcons(); });
 
-    bar.addEventListener('click', function(e){
-      if (!audio.duration) return;
-      var rect = bar.getBoundingClientRect();
-      var x = e.clientX - rect.left; var w = rect.width;
-      audio.currentTime = (x / w) * audio.duration;
-    });
+    if (bar) {
+      bar.addEventListener('click', function(e){
+        if (!audio.duration) return;
+        var rect = bar.getBoundingClientRect();
+        var x = e.clientX - rect.left; var w = rect.width;
+        audio.currentTime = (x / w) * audio.duration;
+      });
+    }
 
     if (vol) {
       var initial = parseFloat(root.getAttribute('data-volume') || vol.value || '0.8');

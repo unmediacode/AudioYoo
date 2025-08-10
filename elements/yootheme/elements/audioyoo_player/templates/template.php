@@ -47,50 +47,64 @@ $el = $this->el($props['html_element'] ?: 'div', [
 
     <?php if ($audio_url): ?>
 
-        <!-- AudioYoo: audio + custom controls -->
-        <div class="ay-player" data-volume="<?= floatval($volume) ?>">
-            <?php if ($style_variant === 'simpleyoo'): ?>
-                <div class="ay-cover<?= empty($cover_image) ? ' no-image' : '' ?>" aria-hidden="true">
-                    <?php if (!empty($cover_image)): ?>
+        <?php if ($custom_controls): ?>
+            <!-- AudioYoo: audio + custom controls -->
+            <div class="ay-player" data-volume="<?= floatval($volume) ?>">
+                <?php if ($style_variant === 'simpleyoo'): ?>
+                    <div class="ay-cover<?= empty($cover_image) ? ' no-image' : '' ?>" aria-hidden="true">
+                        <?php if (!empty($cover_image)): ?>
+                            <img src="<?= $cover_image ?>" alt="Carátula del audio">
+                        <?php endif; ?>
+                    </div>
+                <?php elseif (!empty($cover_image)): ?>
+                    <div class="ay-cover" aria-hidden="true">
                         <img src="<?= $cover_image ?>" alt="Carátula del audio">
-                    <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+                <button class="ay-btn ay-play" aria-label="Play/Pause">
+                    <span class="material-icons ay-icon ay-icon-play" aria-hidden="true">play_arrow</span>
+                    <span class="material-icons ay-icon ay-icon-pause" style="display:none;" aria-hidden="true">pause</span>
+                </button>
+
+                <?php if ($show_progress): ?>
+                <div class="ay-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="ay-progress-fill"></div>
                 </div>
-            <?php elseif (!empty($cover_image)): ?>
-                <div class="ay-cover" aria-hidden="true">
-                    <img src="<?= $cover_image ?>" alt="Carátula del audio">
+                <?php endif; ?>
+
+                <?php if ($show_time): ?>
+                <div class="ay-time">
+                    <span class="ay-current">0:00</span>
+                    <span class="ay-sep">/</span>
+                    <span class="ay-duration">0:00</span>
                 </div>
-            <?php endif; ?>
-            <button class="ay-btn ay-play" aria-label="Play/Pause">
-                <span class="material-icons ay-icon ay-icon-play" aria-hidden="true">play_arrow</span>
-                <span class="material-icons ay-icon ay-icon-pause" style="display:none;" aria-hidden="true">pause</span>
-            </button>
+                <?php endif; ?>
 
-            <div class="ay-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <div class="ay-progress-fill"></div>
+                <div class="ay-volume">
+                    <input type="range" class="ay-volume-slider" min="0" max="1" step="0.01" value="<?= floatval($volume) ?>">
+                </div>
+
+                <audio 
+                    class="ay-audio"
+                    preload="metadata"
+                    <?= $autoplay ? 'autoplay' : '' ?>
+                    <?= $loop ? 'loop' : '' ?>
+                >
+                    <source src="<?= $audio_url ?>" type="audio/mpeg">
+                    <source src="<?= $audio_url ?>" type="audio/wav">
+                    <source src="<?= $audio_url ?>" type="audio/ogg">
+                    Tu navegador no soporta el elemento de audio.
+                </audio>
             </div>
-
-            <div class="ay-time">
-                <span class="ay-current">0:00</span>
-                <span class="ay-sep">/</span>
-                <span class="ay-duration">0:00</span>
-            </div>
-
-            <div class="ay-volume">
-                <input type="range" class="ay-volume-slider" min="0" max="1" step="0.01" value="<?= floatval($volume) ?>">
-            </div>
-
-            <audio 
-                class="ay-audio"
-                preload="metadata"
-                <?= $autoplay ? 'autoplay' : '' ?>
-                <?= $loop ? 'loop' : '' ?>
-            >
+        <?php else: ?>
+            <!-- Native controls fallback -->
+            <audio controls preload="metadata" <?= $autoplay ? 'autoplay' : '' ?> <?= $loop ? 'loop' : '' ?> style="width:100%; margin: 10px 0;">
                 <source src="<?= $audio_url ?>" type="audio/mpeg">
                 <source src="<?= $audio_url ?>" type="audio/wav">
                 <source src="<?= $audio_url ?>" type="audio/ogg">
                 Tu navegador no soporta el elemento de audio.
             </audio>
-        </div>
+        <?php endif; ?>
         
     <?php else: ?>
         <div class="audio-error">
