@@ -6,7 +6,7 @@ Plugin de WordPress que añade un reproductor de audio personalizado y funcional
 
 - 🎵 Reproductor de audio HTML5 con controles personalizados
 - 🎨 Integración completa con YOOtheme Builder
-- 🎭 Múltiples temas visuales (Moderno, Minimalista, Clásico)
+- 🎭 Dos variantes visuales (AudioYoo y SimpleYoo)
 - 🔊 Controles de volumen y progreso interactivos
 - 📱 Responsive y accesible
 - 🎧 Compatible con MP3, WAV, OGG
@@ -16,7 +16,7 @@ Plugin de WordPress que añade un reproductor de audio personalizado y funcional
 
 1. **Sube por FTP**: Copia la carpeta `simple_audio_player` completa a `/wp-content/plugins/`
 2. **Activa el plugin**: Ve al panel de WordPress → Plugins → Activar "Simple Audio Player"
-3. **Usa en YOOtheme**: Busca "AudioYoo Custom Player" en YOOtheme Builder
+3. **Usa en YOOtheme**: Busca "Audio Player" en el grupo "AudioYoo" del YOOtheme Builder
 
 ## ⚙️ Configuración
 
@@ -38,7 +38,7 @@ En YOOtheme Builder puedes configurar:
 - **Mostrar Título**: Mostrar/ocultar el título
 - **Reproducción Automática**: Iniciar automáticamente
 - **Repetir**: Reproducir en bucle
-- **Tema**: Moderno (gradiente), Minimalista (blanco) o Clásico (oscuro)
+- **Tema**: AudioYoo (moderno) o SimpleYoo (minimalista)
 
 ## Formatos Soportados
 
@@ -53,7 +53,7 @@ simple_audio_player/
 ├── wp_simple_audio_player.php           # Plugin principal
 ├── elements/yootheme/
 │   ├── uikit.php                        # Integración con YOOtheme
-│   └── elements/simple_audio_custom/    # Reproductor personalizado
+│   └── elements/audioyoo_player/        # Reproductor personalizado
 │       ├── element.json                 # Configuración del elemento
 │       ├── element.php                  # Lógica del elemento
 │       ├── images/                      # Iconos SVG

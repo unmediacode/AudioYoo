@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 
 use YOOtheme\Application;
-use YOOtheme\Path;
+ 
 
 class SimpleAudioPlayer {
     
@@ -61,14 +61,27 @@ class SimpleAudioPlayer {
     }
     
     function is_yootheme_active() {
-        return class_exists('YOOtheme\Application') || 
-               is_plugin_active('yootheme/yootheme.php') ||
+        // Evitar llamar a is_plugin_active si no existe
+        $is_plugin_active = false;
+        if (function_exists('is_plugin_active')) {
+            $is_plugin_active = is_plugin_active('yootheme/yootheme.php');
+        }
+        return class_exists('YOOtheme\\Application') ||
+               $is_plugin_active ||
                (function_exists('wp_get_theme') && wp_get_theme()->get('Name') === 'YOOtheme Pro');
     }
 
     function enqueue_assets() {
-        $src = plugins_url('assets/audioyoo.js', __FILE__);
-        wp_enqueue_script('audioyoo-player', $src, array(), $this->plugin_version, true);
+        $src_js = plugins_url('assets/audioyoo.js', __FILE__);
+        wp_enqueue_script('audioyoo-player', $src_js, array(), $this->plugin_version, true);
+
+        // Encolar estilos del reproductor (CSS externo)
+        // Font Awesome (para iconos de play/pause)
+        $fa_cdn = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
+        wp_enqueue_style('font-awesome-6', $fa_cdn, array(), '6.5.1');
+
+        $src_css = plugins_url('assets/audioyoo.css', __FILE__);
+        wp_enqueue_style('audioyoo-player-style', $src_css, array('font-awesome-6'), $this->plugin_version);
     }
     
     function load_simple_audio_player() {
