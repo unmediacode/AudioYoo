@@ -10,6 +10,16 @@
     position: relative;
     overflow: hidden;
 }
+.sap--audioyoo .ay-player { position: relative; overflow: hidden; }
+.sap--audioyoo .ay-player::before{
+    content: "";
+    position: absolute; inset: -28px; z-index: 0;
+    background-image: var(--ay-cover);
+    background-size: cover; background-position: center;
+    filter: blur(48px) brightness(.65) saturate(1.1);
+    transform: scale(1.12);
+}
+.sap--audioyoo .ay-player > * { position: relative; z-index: 1; }
 
 /* Efecto de cristal */
 .simple-audio-player-custom::before {
@@ -96,11 +106,10 @@
 
 .ay-btn:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(0,0,0,.16); }
 
-/* Old custom icon shapes removed in favor of Font Awesome */
-/* .ay-icon*, .ay-icon-play, .ay-icon-pause shapes deleted */
-
 .ay-progress { position: relative; flex: 1; height: 8px; background: rgba(255,255,255,.35); border-radius: 6px; cursor: pointer; overflow: hidden; }
 .ay-progress-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: rgba(255,255,255,.95); border-radius: 6px; transition: width .1s linear; }
+/* Knob base: oculto por defecto; se activa/estiliza en AudioYoo */
+.ay-progress-knob { display: none; position: absolute; top: 50%; left: 0%; transform: translate(-50%, -50%); width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.35); pointer-events: none; z-index: 2; }
 
 .ay-time { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.95); font-weight: 600; font-size: .9em; }
 .ay-sep { opacity: .75; }
@@ -120,27 +129,88 @@
 /* AudioYoo (moderno) ya coincide con los estilos por defecto */
 .sap--audioyoo .ay-volume-slider { accent-color: #667eea; }
 
-/* ===== Variant: AudioYoo (modern) ===== */
+/* ===== Variant: AudioYoo (modern, adaptive) ===== */
 .sap--audioyoo {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    padding: 24px;
-    border-radius: 16px;
-    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+    /* adaptive background via JS-set CSS vars */
+    --ay-bg: linear-gradient(135deg, #3a1f16 0%, #2a120b 100%);
+    --ay-bg-soft: rgba(255,255,255,0.12);
+    --ay-text: #fff;
+    --ay-subtext: rgba(255,255,255,.85);
+    --ay-accent: #e74c3c; /* play icon color */
+    background: var(--ay-bg);
+    padding: 24px 24px 20px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.35);
 }
-.sap--audioyoo .audio-title { color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,.2); }
-.sap--audioyoo .audio-desc { color: rgba(255,255,255,.92); text-shadow: 0 1px 2px rgba(0,0,0,.15); }
-.sap--audioyoo .ay-btn { background: rgba(255,255,255,0.95); color: #667eea; }
-.sap--audioyoo .ay-btn .material-icons { color: #667eea; }
-.sap--audioyoo .ay-progress { background: rgba(255,255,255,.35); }
-.sap--audioyoo .ay-progress-fill { background: rgba(255,255,255,.95); }
-.sap--audioyoo .ay-time { color: rgba(255,255,255,.95); }
+.sap--audioyoo .audio-title { color: var(--ay-text); text-shadow: 0 1px 2px rgba(0,0,0,.18); font-size: 1.9em; line-height: 1.15; font-weight: 700; margin: 0 0 6px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sap--audioyoo .audio-desc { color: var(--ay-subtext); text-shadow: 0 1px 2px rgba(0,0,0,.15); font-size: 1.05em; line-height: 1.35; margin: 0 0 10px; text-align: left; opacity: .85; max-width: 48ch; display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.sap--audioyoo .ay-btn { background: #fff; color: var(--ay-accent); width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.sap--audioyoo .ay-btn .material-icons { color: var(--ay-accent); font-size: 28px; }
+.sap--audioyoo .ay-progress { background: rgba(255,255,255,.25); height: 4px; overflow: visible; }
+.sap--audioyoo .ay-progress-fill { background: rgba(255,255,255,.92); }
+.sap--audioyoo .ay-time { color: rgba(255,255,255,.92); }
+/* Knob visible y con acento para AudioYoo */
+.sap--audioyoo .ay-progress-knob { display: block; pointer-events: auto; background: #fff; border: 2px solid var(--ay-accent); width: 20px; height: 20px; cursor: grab; }
+.sap--audioyoo .ay-player.is-scrubbing { user-select: none; }
+.sap--audioyoo .ay-player.is-scrubbing .ay-progress-knob { cursor: grabbing; }
 
-/* Attribute fallback */
-[data-style-variant="audioyoo"] { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-[data-style-variant="audioyoo"] .ay-btn { background: rgba(255,255,255,0.95); color: #667eea; }
-[data-style-variant="audioyoo"] .ay-progress { background: rgba(255,255,255,.35); }
-[data-style-variant="audioyoo"] .ay-progress-fill { background: rgba(255,255,255,.95); }
-[data-style-variant="audioyoo"] .ay-time { color: rgba(255,255,255,.95); }
+/* Layout similar a la referencia: cover izquierda, info/controles derecha */
+.sap--audioyoo .ay-player {
+  display: grid !important;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: auto auto 1fr auto auto;
+  grid-template-areas:
+    "cover title"
+    "cover desc"
+    "cover time"
+    "cover progress"
+    "cover play";
+  column-gap: 20px; row-gap: 6px; align-items: center;
+  height: 200px; /* La carátula marca la altura del player */
+  overflow: hidden;
+}
+.sap--audioyoo .audio-title { grid-area: title; }
+.sap--audioyoo .audio-desc { grid-area: desc; }
+.sap--audioyoo .ay-cover { width: 200px; height: 200px; border-radius: 14px; box-shadow: none; border: none; grid-area: cover; }
+.sap--audioyoo .ay-time { grid-area: time; display: flex; justify-content: space-between; font-weight: 500; opacity: .9; }
+.sap--audioyoo .ay-sep { display: none; }
+.sap--audioyoo .ay-progress { grid-area: progress; }
+.sap--audioyoo .ay-btn { grid-area: play; justify-self: center; margin-top: 6px; }
+.sap--audioyoo .ay-volume { display: none; }
+
+/* Responsive: ajustar tamaño de carátula y grid en móviles */
+@media (max-width: 700px) {
+  .sap--audioyoo .ay-player {
+    grid-template-columns: 140px 1fr;
+    grid-template-rows: auto auto 1fr auto auto;
+    grid-template-areas:
+      "cover title"
+      "cover desc"
+      "cover time"
+      "cover progress"
+      "cover play";
+    column-gap: 16px; row-gap: 6px;
+    height: 140px;
+  }
+  .sap--audioyoo .ay-cover { width: 140px; height: 140px; }
+  .sap--audioyoo .audio-title { font-size: 1.6em; line-height: 1.2; }
+  .sap--audioyoo .ay-btn { grid-column: 1 / -1; justify-self: center; }
+}
+@media (max-width: 460px) {
+  .sap--audioyoo .ay-player {
+    grid-template-columns: 110px 1fr;
+    grid-template-rows: auto auto 1fr auto auto;
+    grid-template-areas:
+      "cover title"
+      "cover desc"
+      "cover time"
+      "cover progress"
+      "cover play";
+    height: 110px;
+  }
+  .sap--audioyoo .ay-cover { width: 110px; height: 110px; }
+  .sap--audioyoo .audio-title { font-size: 1.4em; line-height: 1.2; }
+}
 
 /* ===== Variant: SimpleYoo (minimal) ===== */
 .sap--simpleyoo {
@@ -155,7 +225,7 @@
 .sap--simpleyoo .audio-desc { color: #444; text-shadow: none; margin-bottom: 14px; }
 
 /* Layout square cover */
-.sap--simpleyoo .ay-player { position: relative; display: block; padding: 0; max-width: 480px; margin: 0 auto; }
+.sap--simpleyoo .ay-player { position: relative; display: block; padding: 0; width: 100%; max-width: min(100%, var(--ay-cover-w, 480px)); margin: 0 auto; }
 .sap--simpleyoo .ay-cover { width: 100%; height: auto; border-radius: 12px; overflow: hidden; flex: none; box-shadow: none; border: none; aspect-ratio: 1 / 1; }
 .sap--simpleyoo .ay-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sap--simpleyoo .ay-cover.no-image { background: #eef1f5; }
@@ -181,20 +251,6 @@
 .ay-btn .material-icons { font-size: 28px; line-height: 1; text-shadow: 0 0 2px rgba(0,0,0,.25); display: inline-block; }
 .ay-icon { border: 0; width: auto; height: auto; display: inline-flex; align-items: center; justify-content: center; }
 .ay-icon-pause::before, .ay-icon-pause::after { content: none; }
-/* Ensure icon inherits button color and doesn't capture clicks */
-.ay-btn .fa-solid { color: currentColor; pointer-events: none; }
-
-/* ===== Attribute fallback for SimpleYoo (in case class scoping fails) ===== */
-[data-style-variant="simpleyoo"] { background: #ffffff; box-shadow: 0 8px 24px rgba(0,0,0,.08); border: 1px solid #e6e9ef; padding: 16px; border-radius: 12px; }
-[data-style-variant="simpleyoo"] .ay-player { position: relative; display: block; padding: 0; max-width: 480px; margin: 0 auto; }
-[data-style-variant="simpleyoo"] .ay-cover { width: 100%; height: auto; border-radius: 12px; overflow: hidden; flex: none; box-shadow: none; border: none; aspect-ratio: 1 / 1; }
-[data-style-variant="simpleyoo"] .ay-cover.no-image { background: #eef1f5; }
-[data-style-variant="simpleyoo"] .ay-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; background: rgba(0,0,0,.6); color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-[data-style-variant="simpleyoo"] .ay-btn:hover { transform: translate(-50%, -50%) scale(1.04); }
-[data-style-variant="simpleyoo"] .ay-progress,
-[data-style-variant="simpleyoo"] .ay-time,
-[data-style-variant="simpleyoo"] .ay-volume { display: none !important; }
-[data-style-variant="simpleyoo"] .ay-player.is-playing .ay-btn { box-shadow: 0 0 0 6px rgba(255,255,255,.25), 0 8px 24px rgba(0,0,0,.35); }
 
 .audio-error {
     background: rgba(231, 76, 60, 0.15);

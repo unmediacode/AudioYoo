@@ -111,35 +111,7 @@
         },
 
         "html_element": "${builder.html_element}",
-        "margin": "${builder.margin}",
-        "maxwidth": "${builder.maxwidth}",
-        "maxwidth_align": "${builder.maxwidth_align}",
-        "maxwidth_breakpoint": "${builder.maxwidth_breakpoint}",
-        "block_align": "${builder.block_align}",
-        "block_align_breakpoint": "${builder.block_align_breakpoint}",
-        "block_align_fallback": "${builder.block_align_fallback}",
-        "text_align": "${builder.text_align_justify}",
-        "text_align_breakpoint": "${builder.text_align_breakpoint}",
-        "text_align_fallback": "${builder.text_align_fallback}",
-        "animation": "${builder.animation}",
-        "_parallax_button": "${builder._parallax_button}",
-        "visibility": "${builder.visibility}",
-        "name": "${builder.name}",
-        "status": "${builder.status}",
-        "source": "${builder.source}",
-        "id": "${builder.id}",
-        "class": "${builder.cls}",
-        "attributes": "${builder.attrs}",
-        "css": {
-            "label": "CSS",
-            "description": "CSS personalizado para el reproductor",
-            "type": "editor",
-            "editor": "code",
-            "mode": "css",
-            "attrs": {
-                "debounce": 500
-            }
-        }
+        "class": "${builder.cls}"
     },
     "fieldset": {
         "default": {
@@ -158,35 +130,8 @@
                     "fields": ["show_title", "autoplay", "loop", "style_variant"]
                 },
                 {
-                    "title": "General",
-                    "fields": [
-                        "html_element",
-                        "margin"
-                    ]
-                },
-                {
                     "title": "Avanzado",
-                    "fields": [
-                        "maxwidth",
-                        "maxwidth_align",
-                        "maxwidth_breakpoint",
-                        "block_align",
-                        "block_align_breakpoint", 
-                        "block_align_fallback",
-                        "text_align",
-                        "text_align_breakpoint",
-                        "text_align_fallback",
-                        "animation",
-                        "_parallax_button",
-                        "visibility",
-                        "name",
-                        "status",
-                        "source",
-                        "id",
-                        "class",
-                        "attributes",
-                        "css"
-                    ]
+                    "fields": ["html_element", "class"]
                 }
             ]
         }

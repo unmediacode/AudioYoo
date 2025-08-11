@@ -33,23 +33,37 @@ $el = $this->el($props['html_element'] ?: 'div', [
 
 <?= $el($props, $attrs) ?>
 
-    <?php if ($show_title && $title): ?>
-        <div class="audio-title">
-            <?= $title ?>
-        </div>
-    <?php endif ?>
+    <?php if ($style_variant !== 'audioyoo'): ?>
+        <?php if ($show_title && $title): ?>
+            <div class="audio-title">
+                <?= $title ?>
+            </div>
+        <?php endif ?>
 
-    <?php if (!empty($description)): ?>
-        <div class="audio-desc">
-            <?= $description ?>
-        </div>
-    <?php endif ?>
+        <?php if (!empty($description)): ?>
+            <div class="audio-desc">
+                <?= $description ?>
+            </div>
+        <?php endif ?>
+    <?php endif; ?>
 
     <?php if ($audio_url): ?>
 
         <?php if ($custom_controls): ?>
             <!-- AudioYoo: audio + custom controls -->
-            <div class="ay-player" data-volume="<?= floatval($volume) ?>">
+            <div class="ay-player" data-volume="<?= floatval($volume) ?>" <?= !empty($cover_image) ? 'style="--ay-cover: url(\'' . htmlspecialchars($cover_image, ENT_QUOTES) . '\')"' : '' ?>>
+                <?php if ($style_variant === 'audioyoo'): ?>
+                    <?php if ($show_title && $title): ?>
+                        <div class="audio-title">
+                            <?= $title ?>
+                        </div>
+                    <?php endif ?>
+                    <?php if (!empty($description)): ?>
+                        <div class="audio-desc">
+                            <?= $description ?>
+                        </div>
+                    <?php endif ?>
+                <?php endif; ?>
                 <?php if ($style_variant === 'simpleyoo'): ?>
                     <div class="ay-cover<?= empty($cover_image) ? ' no-image' : '' ?>" aria-hidden="true">
                         <?php if (!empty($cover_image)): ?>
@@ -69,6 +83,7 @@ $el = $this->el($props['html_element'] ?: 'div', [
                 <?php if ($show_progress): ?>
                 <div class="ay-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                     <div class="ay-progress-fill"></div>
+                    <div class="ay-progress-knob" aria-hidden="true"></div>
                 </div>
                 <?php endif; ?>
 

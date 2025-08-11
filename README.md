@@ -1,4 +1,4 @@
-# AudioYoo - Simple Audio Player para YOOtheme Pro
+# AudioYoo - Simple Audio Player para YOOtheme Pro v1.0.6
 
 Plugin de WordPress que añade un reproductor de audio personalizado y funcional para YOOtheme Pro.
 
@@ -12,6 +12,10 @@ Plugin de WordPress que añade un reproductor de audio personalizado y funcional
 - 🎧 Compatible con MP3, WAV, OGG
 - ⚡ JavaScript optimizado sin conflictos
 - Ⓜ️ Iconos Google Material para Play/Pausa (sin dependencia de Font Awesome)
+- 🖼️ Campo de carátula de imagen opcional
+- 📝 Campo de descripción con estilos por tema
+- 🔄 Múltiples instancias con auto-pausa (solo un reproductor activo)
+- 🎨 Fondo adaptativo que se ajusta automáticamente a la carátula
 
 ## 📦 Instalación
 
@@ -27,8 +31,7 @@ En YOOtheme Builder puedes configurar:
 - **Título**: Texto que aparece sobre el reproductor
 - **Descripción**: Texto opcional que se muestra bajo el título
 - **URL del Audio**: Enlace directo al archivo de audio
-- **Mostrar Título**: Activar/desactivar visualización del título
-- **Archivo de Audio**: URL directa al archivo (MP3, WAV, OGG)
+- **Carátula**: Imagen opcional que se muestra como portada del audio
 
 ### Pestaña Controles
 - **Controles Personalizados**: Activa controles con diseño personalizado
@@ -53,13 +56,18 @@ En YOOtheme Builder puedes configurar:
 ```
 simple_audio_player/
 ├── wp_simple_audio_player.php           # Plugin principal
+├── assets/
+│   ├── audioyoo.js                      # JavaScript optimizado
+│   └── audioyoo.css                     # Estilos limpios y responsive
 ├── elements/yootheme/
 │   ├── uikit.php                        # Integración con YOOtheme
 │   └── elements/audioyoo_player/        # Reproductor personalizado
-│       ├── element.json                 # Configuración del elemento
+│       ├── element.json                 # Configuración optimizada (14 campos)
 │       ├── element.php                  # Lógica del elemento
-│       ├── images/                      # Iconos SVG
 │       └── templates/                   # Templates de renderizado
+│           ├── template.php             # Template principal
+│           └── content.php              # Template de contenido
+└── README.md                            # Documentación completa
 ```
 
 ## Personalización
@@ -83,3 +91,39 @@ Puedes personalizar el reproductor desde:
 - **Rendimiento**: MP3 ofrece el mejor balance calidad/tamaño
 - **Accesibilidad**: Siempre incluye un título descriptivo
 - **CORS**: Asegúrate de que el servidor de audio permita acceso desde tu dominio
+- **Carátulas**: Usa imágenes cuadradas (1:1) para mejor resultado visual
+- **Múltiples reproductores**: Solo uno se reproduce a la vez (auto-pausa automática)
+
+## 📋 Changelog
+
+### v1.0.6 (Actual)
+- ✅ Iconos Google Material Icons (reemplaza Font Awesome)
+- ✅ Campo descripción con estilos específicos por tema
+- ✅ Configuración optimizada (14 campos esenciales vs 32+ anteriores)
+- ✅ CSS limpio sin código redundante (12% menos código)
+- ✅ Estructura de archivos optimizada
+- ✅ Múltiples instancias con auto-pausa
+
+### v1.0.5
+- ✅ Campo descripción implementado
+- ✅ Estilos para AudioYoo y SimpleYoo
+
+### v1.0.4
+- ✅ CSS externo y Font Awesome
+- ✅ Normalización de variantes de estilo
+
+### v1.0.3
+- ✅ Reproductor completo con carátula
+- ✅ JavaScript externo sin errores
+- ✅ Integración perfecta con YOOtheme Builder
+
+## 🛠️ Requisitos Técnicos
+
+- **WordPress**: 5.0+
+- **YOOtheme Pro**: Cualquier versión reciente
+- **PHP**: 7.4+
+- **Navegadores**: Chrome, Firefox, Safari, Edge (modernos)
+
+## 📞 Soporte
+
+Plugin desarrollado por **AudioYoo** - Reproductor de audio profesional para YOOtheme Pro.
