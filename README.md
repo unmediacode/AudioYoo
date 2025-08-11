@@ -1,4 +1,4 @@
-# AudioYoo - Simple Audio Player para YOOtheme Pro v1.0.6
+# AudioYoo - Simple Audio Player para YOOtheme Pro v1.1
 
 Plugin de WordPress que añade un reproductor de audio personalizado y funcional para YOOtheme Pro.
 
@@ -96,12 +96,17 @@ Puedes personalizar el reproductor desde:
 
 ## 📋 Changelog
 
-### v1.0.6 (Actual)
-- ✅ Iconos Google Material Icons (reemplaza Font Awesome)
-- ✅ Campo descripción con estilos específicos por tema
+### v1.1 (Actual)
+- ✅ **OPTIMIZACIÓN COMPLETA**: Código limpio y estructura profesional
 - ✅ Configuración optimizada (14 campos esenciales vs 32+ anteriores)
 - ✅ CSS limpio sin código redundante (12% menos código)
-- ✅ Estructura de archivos optimizada
+- ✅ Eliminados archivos de desarrollo innecesarios
+- ✅ Documentación completa actualizada
+- ✅ Plugin listo para producción
+
+### v1.0.6
+- ✅ Iconos Google Material Icons (reemplaza Font Awesome)
+- ✅ Campo descripción con estilos específicos por tema
 - ✅ Múltiples instancias con auto-pausa
 
 ### v1.0.5

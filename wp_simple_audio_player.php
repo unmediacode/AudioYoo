@@ -3,7 +3,7 @@
 Plugin Name: Simple Audio Player
 Plugin URI: https://audioyoo.com
 Description: Un reproductor de audio sencillo y elegante para YOOtheme Pro con controles personalizables
-Version: 1.0.3
+Version: 1.1
 Author: AudioYoo
 Author URI: https://audioyoo.com
 License: GPLv2 or later
@@ -22,7 +22,7 @@ use YOOtheme\Application;
 
 class SimpleAudioPlayer {
     
-    private $plugin_version = '1.0.3';
+    private $plugin_version = '1.1';
     
     function __construct() {
         // Hooks principales
